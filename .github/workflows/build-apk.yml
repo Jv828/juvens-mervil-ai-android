@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get source code
+      - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Install Java
@@ -27,14 +27,14 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip juvens-mervil-ai-android-starter.zip -d android-src
+          unzip juvens-mervil-ai-android-v2.zip -d android-src
 
       - name: Build APK
         run: gradle -p android-src assembleDebug
 
-      - name: Save APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: JUVENS-MERVIL-AI-APK
+          name: JUVENS-MERVIL-AI-V1.1
           path: android-src/app/build/outputs/apk/debug/app-debug.apk
           
